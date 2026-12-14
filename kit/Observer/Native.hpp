@@ -11,8 +11,7 @@ static int frequencies[]={121500000,121600000};
 static int band=0;
 static FMOD_CHANNEL* tone;
 static short samples[12000];
-static const char* radio[]={"com1","com2","nav1","nav2","adf1","dme1"};
-static const char* labels[]={"COM 1","COM 2","NAV 1","NAV 2","ADF 1","DME 1"};
+static const char* radio[]={"com1","com2","nav1","nav2"};
 static XPLMDataRef audio(int i){
  return XPLMFindDataRef((std::string("sim/cockpit2/radios/actuators/audio_selection_")+radio[i]+"_copilot").c_str());
 }
@@ -25,10 +24,12 @@ static float value(const char* name){
 static void set(const char* name,int v){
  auto r=XPLMFindDataRef(name);if(r&&XPLMCanWriteDataRef(r)&&XPLMGetDatai(r)!=v)XPLMSetDatai(r,v);
 }
+#include "Gma.hpp"
 static void silence(){
  if(tone){XPLMStopAudio(tone);tone=nullptr;}
 }
 static void init(){
+ registerRoutes();
  char path[2048]={};XPLMGetPluginInfo(XPLMGetMyID(),nullptr,path,nullptr,nullptr);
  linked=std::filesystem::exists(std::filesystem::path(path).parent_path()/"observer-bridge");
  for(int i=0;i<12000;i++){
@@ -37,8 +38,9 @@ static void init(){
  }
 }
 static void tick(bool live){
- if(live){silence();return;}
  powered=flag("rap/capvsar/electrical_ready");
+ gmaTick(live);
+ if(live){silence();return;}
  available=flag("rap/capvsar/df_available");
  if(!linked&&available){
   set("cap/df/head_type",1);set("cap/df/active_freq_hz",frequencies[band]);
@@ -49,15 +51,15 @@ static void tick(bool live){
  signalLevel=std::clamp(value("cap/df/signal"),0.f,1.f);
  bearing=value("cap/df/bearing_rel");
  if(!std::isfinite(bearing)||!std::isfinite(signalLevel)){valid=rx=false;signalLevel=0;}
- if(!rx||!volume||flag("sim/time/paused")||linked){silence();return;}
+ if(!routes[2]||!rx||!volume||flag("sim/time/paused")||linked){silence();return;}
  if(!tone)tone=XPLMPlayPCMOnBus(samples,sizeof(samples),FMOD_SOUND_FORMAT_PCM16,24000,1,1,xplm_AudioInterior,nullptr,nullptr);
- if(tone&&XPLMSetAudioVolume(tone,volume*.009f*signalLevel)!=FMOD_OK)tone=nullptr;
+ if(tone&&XPLMSetAudioVolume(tone,volume*.009f*signalLevel*value(volRef))!=FMOD_OK)silence();
+ routes[3]=tone&&value(volRef)>0;
 }
 static void press(int x,int y,int delta=0){
  if(!powered)return;
- if(x>=4&&x<125&&y>=66&&y<606&&!delta){
-  auto r=audio((y-66)/90);if(r&&XPLMCanWriteDataRef(r))XPLMSetDatai(r,!XPLMGetDatai(r));
- }else if(x>=133&&x<593&&y>=4&&y<464){
+ if(x>=4&&x<125){gmaPress(x,y,delta);return;}
+ if(x>=133&&x<593&&y>=4&&y<464){
   if(delta)volume=std::clamp(volume+delta*2,0,100);
   else if(y>=380){
    if(x<250)volume=std::max(0,volume-5);
@@ -78,16 +80,18 @@ static void text(int x,int y,const char* s,int scale=2,int color=0){
  glPushMatrix();glTranslatef(x,H-y,0);glScalef(scale,scale,1);
  XPLMDrawString(cols[color],0,0,const_cast<char*>(s),nullptr,xplmFont_Proportional);glPopMatrix();
 }
+static void lamps(bool live){
+ for(int i=0;i<22;i++)if(usable(i)){
+  bool lit=powered&&(live?lamp[i]:(testing()||lamp[i]));
+  float c=lit?1.f:.065f;
+  rect(16+55*(i%2),15+50*(i/2),36,24,c,c,c);
+ }
+}
 static void draw(){
  rect(4,3,121,715,.09,.11,.13);rect(133,4,460,460,.08,.1,.11);rect(133,473,460,242,.09,.11,.13);
- text(22,43,"AUDIO");text(185,49,"DIRECTION FINDER");
+ text(185,49,"DIRECTION FINDER");
  text(171,518,"CAP    /    FM MEMORY");
  if(!powered)return;
- for(int i=0;i<6;i++){
-  auto a=audio(i);bool on=a&&XPLMGetDatai(a);
-  rect(9,70+i*90,111,78,.04,on?.28:.06,.08);text(16,120+i*90,labels[i],2,on?1:0);
- }
- text(22,665,"OBS");
  char line[80];
  if(enabled){
   rect(152,70,422,298,.04,.115,.06);
@@ -105,6 +109,7 @@ static void draw(){
  if(!linked){text(389,432,"FREQ");text(500,432,"PWR");}
  rect(149,535,428,80,.015,.025,.025);
  if(fm)text(163,588,memory?"002   CC2   141.000":"001   CC1   141.575",2,2);
+ if(fm&&routes[0])text(485,518,routes[1]?"MIC":"MON",2,1);
  text(171,673,"PWR");text(290,673,"< PREV");text(446,673,"NEXT >");
 }
 }

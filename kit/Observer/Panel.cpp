@@ -47,6 +47,7 @@ static void post(Click c){
 }
 static Click hit(int x,int y,int op){
  y=H-1-y;
+ if(x>=4&&x<125)return native::linkedHit(x,y,op);
  for(auto t:tiles)if(x>=t.x&&x<t.x+t.w&&y>=t.y&&y<t.y+t.h)
   return {t.l+(x-t.x)*t.r/t.w,t.t+(y-t.y)*t.b/t.h,op};
  return {};
@@ -80,6 +81,15 @@ static float readPanel(float,float,int,void*){
  live=frame.tick&&nowms()-frame.tick<1500;
  static int ctr=0;if(++ctr==15){char buf[200];snprintf(buf,sizeof buf,"Observer bound=%d live=%d texture=%d\n",XPLMIsAvionicsBound(device),live,texture);XPLMDebugString(buf);}
  if(!live)frame.tick=0;
+ // Read only the tiny GMA annunciators from the same frame used for the two screens.
+ if(live)for(int k=0;k<22;k++){
+  int x=3+(k%2?89:32),y=10+(native::rowY[k/2]-38)*715/1422;
+  bool on=false;
+  for(int j=y-2;j<=y+2;j++)for(int i=x-3;i<=x+3;i++){
+   auto p=frame.pixels[j][i];on|=p[0]>180&&p[1]>180&&p[2]>180;
+  }
+  native::lamp[k]=native::usable(k)&&on;
+ }
  native::tick(live);
  return .1f;
 }
@@ -88,7 +98,7 @@ static void draw(void*){
  XPLMSetGraphicsState(0,0,0,0,0,0,0);
  glColor3f(.055,.063,.074);glRecti(0,0,W,H);
  if(!live){
-  native::draw();return;
+  native::draw();native::lamps(false);return;
  }
  XPLMSetGraphicsState(0,1,0,0,0,0,0);
  if(!texture)XPLMGenerateTextureNumbers(&texture,1);
@@ -112,6 +122,7 @@ static void draw(void*){
   glTexCoord2f(U,v);glVertex2i(x+t.w,y);
  }
  glEnd();if(cull)glEnable(GL_CULL_FACE);
+ native::lamps(true);
 }
 PLUGIN_API int XPluginStart(char*n,char*s,char*d){
  strcpy(n,"RAP Mission Observer");strcpy(s,"rap.ct206h.observer");strcpy(d,"Air Manager RT-600, GMA 1347 and TDFM-136B");
@@ -124,6 +135,7 @@ PLUGIN_API int XPluginStart(char*n,char*s,char*d){
  native::init();return 1;
 }
 PLUGIN_API void XPluginStop(){
+ native::unregisterRoutes();
  release();stopBridge();
  if(device)XPLMDestroyAvionics(device);
  if(sock>=0)close(sock);

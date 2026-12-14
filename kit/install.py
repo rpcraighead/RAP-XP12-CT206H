@@ -4,7 +4,7 @@ from preflight import check_host
 from core import HOME,ACF,INPUTS,COCKPIT,GAUGE,PANEL,MONITOR,BACKUP,plan,sha,require,write,safe
 from pathlib import Path
 import os,sys,tempfile,shutil,subprocess,json,gzip,platform,fcntl
-VERSION='1.0 RC1'
+VERSION='1.0 RC1 + dual GMA preview'
 EXT='objects/CT206H_G1000_Ext.obj'
 TEXT='objects/CT206H_G1000_texts.obj'
 BASE='objects/CDCS_ext1.png'
@@ -53,6 +53,7 @@ def airframe(src,edition,temp):
  run('fit.py',original/ACF,dst/ACF)
  run('touch.py',original/'objects'/COCKPIT,dst/'objects'/COCKPIT)
  run('relocate.py',original/'objects',dst/'objects')
+ run('gma.py',dst/GAUGE)
  for n in (ACF,'objects/'+COCKPIT,GAUGE,TEXT):out[n]=(dst/n).read_bytes()
  require(sha(src[EXT])=='1980a4bd0a6f4e62428f86ea722cf2e08c5b167cae92dd4a824ae04700afc3e7','Unexpected exterior')
  hide=b'ANIM_hide 1.00000 1.00000 Carenado/visibilities/FairingVisible'
