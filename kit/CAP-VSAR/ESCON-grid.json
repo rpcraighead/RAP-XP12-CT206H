@@ -1,0 +1,15 @@
+{
+  "name": "ESCON_GRID",
+  "pattern": "grid",
+  "grid_id": "ESCON DEMO",
+  "heading_true": 90,
+  "spacing_nm": 1.0,
+  "altitude_ft_msl": 4500,
+  "airac_cycle": "0000",
+  "corners": [
+    {"lat": 33.145, "lon": -117.1392},
+    {"lat": 33.145, "lon": -117.0192},
+    {"lat": 33.195, "lon": -117.0192},
+    {"lat": 33.195, "lon": -117.1392}
+  ]
+}

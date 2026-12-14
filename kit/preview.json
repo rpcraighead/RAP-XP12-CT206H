@@ -1,0 +1,22 @@
+{
+  "CT206H_G1000.acf": "4e0883c3e5dd6aec7dd1321ddb4ee46e446a045c9bd6b096ef87f32757d8d6a4",
+  "CT206H_G1000_cockpit.obj": "79d8b8eb3a3d86c1d390da9bb565f583e3d6f42821797c895d3f495b1b8be2ee",
+  "liveries/Civil Air Patrol N429CP/objects/CDCS_ext1.png": "48b78e25d532c573a31a4ac8aafdde3da96e40a78978ca5b53255cc716d5cd2f",
+  "objects/CT206H_G1000_Ext.obj": "0c0de2d8bf4a779e6d8a040b49954f09ae6c95b986d61f60f5ec56cfd3b46011",
+  "objects/CT206H_G1000_GAU_CLASSIC.obj": "ffbe488edf45848daff33cb758ae0c24ab879ebbb45c6238389636d13cda7a42",
+  "objects/CT206H_G1000_cockpit.obj": "8f990ff2ecc384d5a65bfb50632c6b0d8ed601e2bda75194818a4fd7f700608e",
+  "objects/CT206H_G1000_texts.obj": "d0aac4ba0184448c7436eaf26fb0ae340f59c0b4fab3c15b66d43fa4f215e435",
+  "objects/RAPObserver.obj": "9b1d0daf35bc6b12768cef3185b9257bf299d8f9ee0c101b5a8a4c03de8719ef",
+  "objects/RAPObserver.png": "06375d88ab35e5029e02c436bb3a56fc0aaee7b77f554daf3d4c16afcb344846",
+  "objects/panel.png": "9f69106800020b41114258d6f9b1f4977059317d7498206f97765e8820a435fd",
+  "plugins/CAPGear/lin_x64/CAPGear.xpl": "1ab5cbafa01e3da6ac11123cb9ceb0945393a129f13c8be76a269374b3d4505d",
+  "plugins/RAP/lin_x64/RAP.xpl": "63b886a81079bed823b2d54de9b04a74611af36c837751c89c53d059fe24d004",
+  "plugins/RAPMission/ESCON-C1.json": "a451b0a4d7594694c41f654427f903f65fb5fd32cfaf58674afc53812401b1b1",
+  "plugins/RAPMission/README.md": "97e51743350cb7c82c74ac3fd560249c33d568827a89558072f308b2a19d8779",
+  "plugins/RAPMission/antenna.json": "c4cd296f63af579fe528cf270451fdb236a93b5ae53a9de505b1b9c0dc95708b",
+  "plugins/RAPMission/ct206h.json": "b15124147855171dffc83eb783d339f58acf9fbde122eb800a5eb882e82bb22d",
+  "plugins/RAPMission/lin_x64/RAPMission.xpl": "998cebd0aae309483b1cf8f6903f6186c08908c2101d837c25c1cd997c4853bc",
+  "plugins/RAPObserver/README.md": "8ebca54b77040b38e18193f0ee993d2e7ed40b419255eb0d1225a9a58b79d0c1",
+  "plugins/RAPObserver/lin_x64/RAPObserver.xpl": "83d6adb7719615f165942ef4985cf127a04f8c43bb77faa7fecd8e8f109f1e17",
+  "plugins/RAPObserver/lin_x64/observer-bridge": "b8f007d6854e2bffae1c4b550915ed56787c250f8cf947b99846ad13711827ca"
+}

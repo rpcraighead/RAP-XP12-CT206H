@@ -1,0 +1,63 @@
+--- a/PI_capvsar_df.py
++++ b/PI_capvsar_df.py
+@@ -1195,6 +1195,37 @@
+         if not keep_distance:
+             self.distance = 0.0
+ 
++    def aircraft_effects(self, effects):
++        """Use a RAP aircraft installation when present. Preserve exercise switches."""
++        try:
++            name, path = xp.getNthAircraftModel(0)
++        except (AttributeError, TypeError, ValueError):
++            return effects
++        if name != "CT206H_G1000.acf" or not path:
++            return effects
++        if path != getattr(self, "_rap_path", None):
++            self._rap_path, self._rap_profile = path, None
++            file = os.path.join(os.path.dirname(path), "plugins", "RAPMission", "antenna.json")
++            try:
++                with open(file, encoding="utf-8") as stream:
++                    profile = json.load(stream)
++                if (profile.get("df_antenna_profile") == "ct206h_belly"
++                        and profile.get("df_antenna_location") == "belly"
++                        and profile.get("mounting") == MOUNT_BOTTOM
++                        and all(isinstance(v, (float, int)) and math.isfinite(v) and 0 < v <= 200
++                                for k, v in profile.items() if k.startswith("wing_null_"))):
++                    self._rap_profile = profile
++            except (OSError, ValueError, AttributeError):
++                pass
++        if not self._rap_profile or effects.get("df_antenna_profile") not in (
++                None, "c182_belly", "ct206h_belly"):
++            return effects
++        merged = {k: v for k, v in self._rap_profile.items() if k.startswith("wing_null_")}
++        merged.update({"df_antenna_location": "belly", "mounting": MOUNT_BOTTOM})
++        merged.update(effects)
++        merged["df_antenna_profile"] = "ct206h_belly"
++        return merged
++
+     def compute(self):
+         if self.track_pause():
+             # P2-6: frozen. Nothing the receiver holds ages while the sim is
+@@ -1244,7 +1275,7 @@
+             return
+ 
+         b_lat, b_lon = s["lat"], s["lon"]
+-        eff = s.get("effects", {})
++        eff = self.aircraft_effects(s.get("effects", {}))
+         # Terrain under each end, probed once per tick. The beacon's own
+         # elevation comes back from beacon_elevation(), which snaps a scenario
+         # that gave 0 or nothing to the ground it actually sits on.
+@@ -1431,7 +1462,12 @@
+ 
+         # Mounting: a top-mounted antenna set to BOTTOM (or the reverse) puts
+         # the bearing out on the wrong side. Cheap trap, entirely realistic.
+-        if self.panel_seen and self.mounting != as_int(eff.get("mounting"), MOUNT_TOP):
++        # RT-600 has no mount selector. Treat it as wired for the RAP
++        # installation. The Becker retains its crew-set mounting trap.
++        rap_rt = (self.head_type == HEAD_RT600
++                  and eff.get("df_antenna_profile") == "ct206h_belly")
++        receiver_mount = MOUNT_BOTTOM if rap_rt else self.mounting
++        if self.panel_seen and receiver_mount != as_int(eff.get("mounting"), MOUNT_TOP):
+             rel = (-rel) % 360.0
+ 
+         # One un-averaged sample. Scatter grows as the signal falls, and it is

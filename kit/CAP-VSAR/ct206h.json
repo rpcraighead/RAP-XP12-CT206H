@@ -1,0 +1,60 @@
+{
+  "aircraft": "Carenado CT206H G1000 RAP XP12",
+  "stage": "ESCON-airborne-test",
+  "telemetry": {
+    "latitude": "sim/flightmodel/position/latitude",
+    "longitude": "sim/flightmodel/position/longitude",
+    "altitude_m": "sim/flightmodel/position/elevation",
+    "bank_deg": "sim/flightmodel/position/phi",
+    "heading_true_deg": "sim/flightmodel/position/true_psi",
+    "bus_volts": "sim/cockpit2/electrical/bus_volts",
+    "avionics_master": "sim/cockpit2/switches/avionics_power_on"
+  },
+  "df_engine": {
+    "provider": "XPPython3 PI_capvsar_df.py",
+    "power": "cap/df/power",
+    "bearing": "cap/df/bearing_rel",
+    "valid": "cap/df/valid"
+  },
+  "air_manager_variables": {
+    "mission_master": "cap_mission_master_on",
+    "df_breaker": "cap_mission_cb_df_in",
+    "fm_breaker": "cap_mission_cb_fm_in",
+    "audio_breaker": "cap_mission_cb_audio_in"
+  },
+  "autopilot_command": "sim/GPS/g1000n3_ap",
+  "qualification": {
+    "flight_control": false,
+    "mission_equipment": false,
+    "antenna_geometry": false
+  },
+  "requirements_sources": {
+    "docs/DATAREF_CONTRACT.md": "022a2fbcbac4d127312e76889542d3fd3fd6d5602c89e5f9fade5b240f3525ea",
+    "xplane/PI_capvsar_df.py": "de37b0103aacdbeee8426afa6575871d36b9948948d9260a9897dac5e6311a2f",
+    "xplane/PI_capvsar_flight_control.py": "c88bc1c5b4886672f7a2f63bc22dd4a4f84afd508250909ca367c1f678fff1d7",
+    "instruments/cap-mission-master-switch/logic.lua": "120d84d656ba63523716d94c114c54c05a2b761dc34e2631d2511117f55514c8",
+    "instruments/cap-mission-cb-panel/logic.lua": "633499e2db034cc3cd6bbbc8a3ead2cd885dbf47d7463c0d45c83c42cb179336",
+    "instruments/mo-audio-panel-gma1347/logic.lua": "f5633866e118523c976815f67da1a0e5ab7104667334ed4496c1031f1596a68c"
+  },
+  "runtime_engine_sha256": "a54a768552c4fd45d261fea4a7db088559e8a84e65c56dc469019e9169362b43",
+  "status_refs": {
+    "df_available": "rap/capvsar/df_available",
+    "bus_volts": "rap/capvsar/bus_volts",
+    "electrical_ready": "rap/capvsar/electrical_ready",
+    "df_powered": "rap/capvsar/df_powered",
+    "bearing_valid": "rap/capvsar/bearing_valid",
+    "receiver_open": "rap/capvsar/receiver_open"
+  },
+  "antenna": "antenna.json",
+  "scenario": "ESCON-C1.json",
+  "previous_engine_sha256": "f41e6065980a6784fd7de1a16accf6a7cbb8de81ec282afcda630bae91be536e",
+  "air_manager": {
+    "layout": "MO Station (RT-600)",
+    "screen": "DP-1",
+    "x": 3640,
+    "y": 0,
+    "width": 1920,
+    "height": 1080
+  },
+  "field_calibrated": false
+}

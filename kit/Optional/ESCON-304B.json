@@ -1,0 +1,9 @@
+{
+  "name": "ESCON_304B",
+  "pattern": "grid",
+  "grid_id": "LAX304B",
+  "lanes_along": "heading",
+  "heading_true": 90,
+  "spacing_nm": 1,
+  "altitude_ft_msl": 4500
+}

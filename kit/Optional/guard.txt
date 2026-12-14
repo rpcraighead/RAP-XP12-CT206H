@@ -1,0 +1,9 @@
+        # CT206H, XP12.4.4: replacing a missed approach twice preceded a
+        # simulator crash. Never invoke the loader over an existing route.
+        if self.xp.getNthAircraftModel(0)[0] == "CT206H_G1000.acf":
+            try:
+                occupied = self.xp.countFMSFlightPlanEntries(self.xp.Fpl_Pilot_Primary) != 0
+            except Exception:
+                return "Cannot check FMS. Use EXPORT"
+            if occupied:
+                return "FMS occupied. Use preview or EXPORT"

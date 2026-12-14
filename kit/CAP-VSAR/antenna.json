@@ -1,0 +1,13 @@
+{
+ "df_antenna_profile":"ct206h_belly",
+ "df_antenna_location":"belly",
+ "mounting":1,
+ "airframe_shadowing":true,
+ "wing_null_antenna_plane_distance_ft":4.67,
+ "wing_null_half_span_ft":17.94,
+ "wing_null_half_chord_ft":2.59,
+ "wing_null_fuselage_half_width_ft":1.916,
+ "wing_null_fuselage_half_length_ft":11.656,
+ "wing_null_edge_softness_ft":1.25,
+ "wing_null_max_loss_db":24.0
+}

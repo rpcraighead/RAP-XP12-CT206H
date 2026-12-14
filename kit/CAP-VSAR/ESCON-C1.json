@@ -1,0 +1,32 @@
+{
+  "name": "C-1  Palomar ILS - 121.5 ELT at ESCON",
+  "notes": "121.5 ELT on the ground at the ESCON intermediate fix on the KCRQ ILS, where the plate calls for 3,300 ft. No satellite alert. SoCal Approach protects the approach altitude and issues blocks above and below. Drawn from an actual unit sortie.",
+  "beacon_lat": 33.17,
+  "beacon_lon": -117.0792,
+  "beacon_elev_ft": 700.0,
+  "band": "121.5",
+  "power": 1.0,
+  "effects": {
+    "radio_horizon": true,
+    "burst_cadence": false,
+    "cone_of_confusion": true,
+    "multipath": true,
+    "multipath_offset_deg": 40.0,
+    "airframe_shadowing": true,
+    "df_antenna_profile": "ct206h_belly",
+    "wing_null_max_loss_db": 24.0,
+    "df_antenna_location": "belly",
+    "mounting": 1,
+    "wing_null_antenna_plane_distance_ft": 4.67,
+    "wing_null_half_span_ft": 17.94,
+    "wing_null_half_chord_ft": 2.59,
+    "wing_null_fuselage_half_width_ft": 1.916,
+    "wing_null_fuselage_half_length_ft": 11.656,
+    "wing_null_edge_softness_ft": 1.25
+  },
+  "alert_kind": "121.5 pilot report - no position",
+  "alert_text": "Multiple reports of a 121.5 MHz ELT signal in the McClellan-Palomar (KCRQ) approach area. No satellite alert and no Doppler position. Search area is the approach corridor. Expect SoCal Approach to protect the ILS altitude - request blocks above and below.",
+  "alert_lat": 33.1283,
+  "alert_lon": -117.28,
+  "alert_radius_nm": 12.0
+}
