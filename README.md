@@ -2,6 +2,12 @@
 
 Fly your Carenado CT206H G1000 in X-Plane 12 with revised engine calibration, G1000 monitoring and an optional Civil Air Patrol cockpit. This free, unofficial community patch requires your own licensed copy of the **Carenado CT206H Stationair G1000 XP11 v1.0**. The original aircraft and base textures are by Carenado. This project is independent of Carenado and Civil Air Patrol.
 
+## Architecture and release evidence
+
+The installer patches a local copy of the licensed aircraft. The observer panel is optional; the separate V-SAR receiver and Air Manager integration are needed only for the modes that use them. This software is for simulation only.
+
+The [release test report](DUAL-GMA-TEST.md) records a power-up control regression and its retest, a Linux simulator check, and restoration of 303 files in the Wine rollback. These are distinct from native Windows and live Air Manager acceptance tests, which remain open.
+
 **Linux x86-64.** Tested with X-Plane 12.4.4. Requires glibc 2.38 or newer and Python 3.10 or newer. The graphical installer uses Tk. Both CAP editions also need Cairo and OpenGL.
 
 **Windows x64 preview.** The installer and rollback passed under Wine. Native Windows X-Plane and live Air Manager tests remain open. Use a separate copy of the purchased aircraft and follow START-HERE.txt in the Windows ZIP. The repository kit targets Linux.
